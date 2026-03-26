@@ -3,18 +3,18 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { AudioFileIcon } from '../assets/icons/AudioFileIcon';
 import { MicFilledIcon } from '../assets/icons/MicFilledIcon';
 import { YoutubeIcon } from '../assets/icons/YoutubeIcon';
+import { RecordStopIcon } from '../assets/icons/RecordStopIcon';
 
-function BottomNavItem({
-  icon,
-  label,
-  active = false,
-}: {
+type BottomNavItemProps = {
   icon: React.ReactNode;
   label: string;
   active?: boolean;
-}) {
+  onPress?: () => void;
+};
+
+function BottomNavItem({ icon, label, active = false, onPress }: BottomNavItemProps) {
   return (
-    <Pressable style={styles.item}>
+    <Pressable style={styles.item} onPress={onPress}>
       <View style={active ? styles.activeIconCircle : styles.iconPlain}>
         {icon}
       </View>
@@ -23,11 +23,31 @@ function BottomNavItem({
   );
 }
 
-export function BottomNav() {
+export type BottomNavMode = 'idle' | 'recording' | 'recorded';
+
+type BottomNavProps = {
+  mode: BottomNavMode;
+  onRecordPress: () => void;
+};
+
+export function BottomNav({ mode, onRecordPress }: BottomNavProps) {
+  const isRecording = mode === 'recording';
+
   return (
     <View style={styles.wrapper}>
       <BottomNavItem icon={<AudioFileIcon width={26} height={26} />} label="აუდიო ფაილი" />
-      <BottomNavItem icon={<MicFilledIcon width={24} height={24} />} label="ჩაწერა" active />
+      <BottomNavItem
+        icon={
+          isRecording ? (
+            <RecordStopIcon width={46} height={46} />
+          ) : (
+            <MicFilledIcon width={24} height={24} />
+          )
+        }
+        label="ჩაწერა"
+        active
+        onPress={onRecordPress}
+      />
       <BottomNavItem icon={<YoutubeIcon width={30} height={22} />} label="YouTube Link" />
     </View>
   );
@@ -36,8 +56,6 @@ export function BottomNav() {
 const styles = StyleSheet.create({
   wrapper: {
     height: 92,
-    borderTopWidth: 1,
-    borderTopColor: '#E5E8EE',
     flexDirection: 'row',
     justifyContent: 'space-around',
     alignItems: 'center',
