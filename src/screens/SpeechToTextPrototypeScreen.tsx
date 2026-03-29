@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { Pressable, ScrollView, StatusBar, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { ActionButtonsRow } from '../components/ActionButtonsRow';
+import { SettingsBottomSheet } from '../components/SettingsBottomSheet';
 import { BottomNav, BottomNavMode } from '../components/BottomNav';
 import { Header } from '../components/Header';
 import { TranscriptPreview } from '../components/TranscriptPreview';
@@ -15,6 +16,7 @@ type SpeechToTextPrototypeScreenProps = {
 export function SpeechToTextPrototypeScreen({ onOpenHistory }: SpeechToTextPrototypeScreenProps) {
   const [mode, setMode] = useState<BottomNavMode>('idle');
   const [playbackPlaying, setPlaybackPlaying] = useState(false);
+  const [settingsOpen, setSettingsOpen] = useState(false);
 
   useEffect(() => {
     if (mode !== 'recorded') {
@@ -40,7 +42,7 @@ export function SpeechToTextPrototypeScreen({ onOpenHistory }: SpeechToTextProto
       <View style={styles.screen}>
         <Header onMenuPress={onOpenHistory} />
 
-        <ActionButtonsRow />
+        <ActionButtonsRow onPressSettings={() => setSettingsOpen(true)} />
 
         {mode === 'idle' && <TranscriptPreview />}
 
@@ -100,6 +102,8 @@ export function SpeechToTextPrototypeScreen({ onOpenHistory }: SpeechToTextProto
         {mode !== 'recorded' && <View style={styles.spacer} />}
         <BottomNav mode={mode} onRecordPress={handleRecordPress} />
       </View>
+
+      <SettingsBottomSheet visible={settingsOpen} onClose={() => setSettingsOpen(false)} />
     </SafeAreaView>
   );
 }
@@ -149,9 +153,6 @@ const styles = StyleSheet.create({
   },
   playerContainer: {
     marginTop: 12,
-    marginBottom: 0,
-    paddingVertical: 0,
-    paddingHorizontal: 0,
   },
   playerTopRow: {
     flexDirection: 'row',

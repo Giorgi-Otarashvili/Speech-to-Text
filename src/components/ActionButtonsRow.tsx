@@ -3,14 +3,18 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { PlusIcon } from '../assets/icons/PlusIcon';
 import { SettingsIcon } from '../assets/icons/SettingsIcon';
 
-export function ActionButtonsRow() {
+type ActionButtonsRowProps = {
+  onPressSettings?: () => void;
+};
+
+export function ActionButtonsRow({ onPressSettings }: ActionButtonsRowProps) {
   return (
     <View style={styles.row}>
       <Pressable style={styles.primaryButton}>
         <PlusIcon width={14} height={14} />
         <Text style={styles.primaryButtonText}>ახალის გახსნა</Text>
       </Pressable>
-      <Pressable style={styles.secondaryButton}>
+      <Pressable style={styles.secondaryButton} onPress={onPressSettings}>
         <SettingsIcon width={14} height={14} />
         <Text style={styles.secondaryButtonText}>პარამეტრები</Text>
       </Pressable>
