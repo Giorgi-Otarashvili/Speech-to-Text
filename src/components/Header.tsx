@@ -1,6 +1,7 @@
 import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { ListIcon } from '../assets/icons/ListIcon';
+import VoiceTextSwapIcon from '../assets/Vector-4.svg';
 
 type HeaderProps = {
   onMenuPress?: () => void;
@@ -9,7 +10,11 @@ type HeaderProps = {
 export function Header({ onMenuPress }: HeaderProps) {
   return (
     <View style={styles.wrapper}>
-      <Text style={styles.title}>ხმა ტექსტი</Text>
+      <View style={styles.titleRow}>
+        <Text style={styles.title}>ხმა</Text>
+        <VoiceTextSwapIcon width={18} height={14} style={styles.titleIcon} />
+        <Text style={styles.title}>ტექსტი</Text>
+      </View>
       <Pressable
         accessibilityRole="button"
         accessibilityLabel="მენიუ"
@@ -33,11 +38,19 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     backgroundColor: '#FFFFFF',
   },
+  titleRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+  },
   title: {
     fontFamily: 'BPGNinoMtavruli',
     fontWeight: '700',
     fontSize: 16,
     color: '#0F1A2C',
+  },
+  titleIcon: {
+    marginTop: 1,
   },
   menuButton: {
     width: 36,
