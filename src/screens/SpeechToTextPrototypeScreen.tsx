@@ -1,5 +1,5 @@
-import React, { useCallback, useState } from 'react';
-import { ScrollView, StatusBar, StyleSheet, Text, View } from 'react-native';
+import React, { useCallback, useEffect, useState } from 'react';
+import { Pressable, ScrollView, StatusBar, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { ActionButtonsRow } from '../components/ActionButtonsRow';
 import { BottomNav, BottomNavMode } from '../components/BottomNav';
@@ -8,8 +8,19 @@ import { TranscriptPreview } from '../components/TranscriptPreview';
 import { PlayCircleIcon } from '../assets/icons/PlayCircleIcon';
 import { TimelineDotIcon } from '../assets/icons/TimelineDotIcon';
 
-export function SpeechToTextPrototypeScreen() {
+type SpeechToTextPrototypeScreenProps = {
+  onOpenHistory?: () => void;
+};
+
+export function SpeechToTextPrototypeScreen({ onOpenHistory }: SpeechToTextPrototypeScreenProps) {
   const [mode, setMode] = useState<BottomNavMode>('idle');
+  const [playbackPlaying, setPlaybackPlaying] = useState(false);
+
+  useEffect(() => {
+    if (mode !== 'recorded') {
+      setPlaybackPlaying(false);
+    }
+  }, [mode]);
 
   const handleRecordPress = useCallback(() => {
     setMode(prev => {
@@ -27,7 +38,7 @@ export function SpeechToTextPrototypeScreen() {
     <SafeAreaView style={styles.safeArea}>
       <StatusBar barStyle="dark-content" backgroundColor="#FFFFFF" />
       <View style={styles.screen}>
-        <Header />
+        <Header onMenuPress={onOpenHistory} />
 
         <ActionButtonsRow />
 
@@ -51,12 +62,26 @@ export function SpeechToTextPrototypeScreen() {
                 ტრანსკრიფტის სერვისი ხმას ტექსტად გარდაქმნის ნეირონული მოდელის საშუალებით და გამოიყენება ინტერვიუების,
                 შეხვედრების, აუდიოცესტების და სხვა ჩანაწერების გადასაყვანად ტექსტურ ფორმატში. მომხმარებელს შეუძლია
                 დაარედაქტიროს მიღებული ტექსტი, მონიშნოს მნიშვნელოვანი ადგილები და შეინახოს როგორც საბოლოო დოკუმენტი.
-              </Text>
+              კრიფტის ტექსტის სახის ტექსტის გარდაქმნის ძალიან გრძელი ნიმუშია, რომელიც ილუსტრირებისთვის გამოიყენება.
+                ტრანსკრიფტის სერვისი ხმას ტექსტად გარდაქმნის ნეირონული მოდელის საშუალებით და გამოიყენება ინტერვიუების,
+                შეხვედრების, აუდიოცესტების და სხვა ჩანაწერების გადასაყვანად ტექსტურ ფორმატში. მომხმარებელს შეუძლია
+                დაარედაქტიროს მიღებული ტექსტი, მონიშნოს მნიშვნელოვანი ადგილები და შეინახოს როგორც საბოლოო დოკუმენტი.კრიფტის ტექსტის სახის ტექსტის გარდაქმნის ძალიან გრძელი ნიმუშია, რომელიც ილუსტრირებისთვის გამოიყენება.
+                ტრანსკრიფტის სერვისი ხმას ტექსტად გარდაქმნის ნეირონული მოდელის საშუალებით და გამოიყენება ინტერვიუების,
+                შეხვედრების, აუდიოცესტების და სხვა ჩანაწერების გადასაყვანად ტექსტურ ფორმატში. მომხმარებელს შეუძლია
+                დაარედაქტიროს მიღებული ტექსტი, მონიშნოს მნიშვნელოვანი ადგილები და შეინახოს როგორც საბოლოო დოკუმენტი.
+                </Text>
             </ScrollView>
 
             <View style={styles.playerContainer}>
               <View style={styles.playerTopRow}>
-                <PlayCircleIcon width={55} height={55} />
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityLabel={playbackPlaying ? 'დაპაუზება' : 'დაკვრა'}
+                  onPress={() => setPlaybackPlaying(v => !v)}
+                  style={styles.playButton}
+                >
+                  <PlayCircleIcon width={55} height={55} playing={playbackPlaying} />
+                </Pressable>
 
                 <View style={styles.sliderColumn}>
                   <View style={styles.trackWrap}>
@@ -132,6 +157,9 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'flex-start',
+  },
+  playButton: {
+    borderRadius: 999,
   },
   sliderColumn: {
     flex: 1,
