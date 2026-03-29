@@ -2,11 +2,20 @@ import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { ListIcon } from '../assets/icons/ListIcon';
 
-export function Header() {
+type HeaderProps = {
+  onMenuPress?: () => void;
+};
+
+export function Header({ onMenuPress }: HeaderProps) {
   return (
     <View style={styles.wrapper}>
       <Text style={styles.title}>ხმა ტექსტი</Text>
-      <Pressable style={styles.menuButton}>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel="მენიუ"
+        style={styles.menuButton}
+        onPress={onMenuPress}
+      >
         <ListIcon width={26} height={26} />
       </Pressable>
     </View>
